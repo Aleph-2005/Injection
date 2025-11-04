@@ -1,0 +1,25 @@
+
+
+services:
+  db:
+    image: mysql:5.7
+    container_name: mysql-demo
+    restart: always
+    environment:
+      MYSQL_ROOT_PASSWORD: rootpass
+      MYSQL_DATABASE: demo
+      MYSQL_USER: demo
+      MYSQL_PASSWORD: demopass
+    ports:
+      - "3307:3306"
+    volumes:
+      - ./db:/docker-entrypoint-initdb.d
+
+
+  web:
+    build: ./app
+    container_name: flask-demo
+    ports:
+      - "5000:5000"
+    depends_on:
+      - db
